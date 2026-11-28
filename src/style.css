@@ -26,7 +26,7 @@ p{line-height:1.65}
   position:absolute;
   inset:0;
   z-index:-1;
-  background:#b9daf4 url(./assets/title.webp) center/cover;
+  background:#b9daf4 url(../assets/title.webp) center/cover;
 }
 .art::after {
   content:"";

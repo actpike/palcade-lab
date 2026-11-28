@@ -246,6 +246,7 @@ try {
       await ally.click();
     }
     await host.ui.locator('#arena').waitFor();
+    await host.ui.locator('#results').waitFor({state:'hidden'});
     assert.ok(state.allyId);
     assert.equal(state.phase,'prepare');
     await host.page.close();
