@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>しずくの泉まもり · Shizuku: Fountain Keepers</title>
+<link rel="stylesheet" href="./style.css?v=1.0.0">
+<script src="https://cdn.palcade.ai/sdk/v2.5/palcade.js"></script>
+</head>
+<body>
+<header class="toolbar">
+  <button id="menu" data-t="pause" hidden></button>
+  <button id="sound" hidden></button>
+  <select id="language" hidden><option value="ja">日本語</option><option value="en">English</option></select>
+</header>
+<main id="titleScreen">
+  <section class="titlePanel" aria-labelledby="title">
+    <img class="brandmark" src="./assets/drop.webp" alt="">
+    <h1 id="title" data-t="title">しずくの泉まもり</h1>
+    <div class="titleStart">
+      <button class="primary" id="start" data-t="start" disabled></button>
+      <p id="titleNotice" class="notice" role="status"></p>
+    </div>
+    <section class="playSetup" aria-labelledby="setupTitle">
+      <h2 id="setupTitle" data-t="setup"></h2>
+      <div id="setup" hidden>
+        <label class="field"><span data-t="pace"></span><select id="pace"><option value="breeze" data-t="breeze"></option><option value="storm" data-t="storm"></option></select></label>
+      </div>
+      <button id="playTogether" data-t="playTogether" disabled></button>
+    </section>
+    <div class="titleLinks" role="group" aria-labelledby="titleLinksLabel">
+      <span id="titleLinksLabel" data-t="titleLinks"></span>
+      <button id="helpButton" data-t="help" hidden></button>
+      <button id="rankButton" data-t="ranking" hidden></button>
+    </div>
+  </section>
+  <div class="art" id="titleArt" role="img"></div>
+</main>
+<section id="arena" hidden>
+  <div class="hud">
+    <div><small id="chapter"></small><h2 id="stage"></h2></div>
+    <strong class="pill" id="wave"></strong>
+    <div class="health"><label for="hp" data-t="integrity"></label><meter id="hp" min="0" max="120" value="120"></meter></div>
+    <div class="score"><label data-t="score"></label><strong id="score">0</strong></div>
+  </div>
+  <div id="board">
+    <canvas width="960" height="640"></canvas>
+    <div id="pondStatus"><span id="bubble"></span><span id="coach"></span></div>
+    <p id="feedback" role="status" hidden></p>
+    <div id="banner" hidden><div><strong id="bannerTitle"></strong><small id="bannerDetail"></small></div></div>
+  </div>
+</section>
+<dialog id="together" aria-labelledby="togetherTitle"><div class="dialogContent">
+  <h2 id="togetherTitle" data-t="playTogether"></h2>
+  <div class="togetherChoices">
+    <button id="invite" data-t="invite"></button>
+    <button id="findPlayer" data-t="findPlayer"></button>
+    <button id="startAlly" data-t="startAlly" disabled></button>
+  </div>
+  <div class="keeperSetup" id="lobby" hidden>
+    <strong data-t="lobby"></strong>
+    <p id="seats"></p>
+    <p id="palSeat" role="status"></p>
+    <p id="waiting"></p>
+    <div class="lobbyButtons"><button id="bot" data-t="bot"></button></div>
+  </div>
+  <p id="togetherNotice" class="notice" role="status"></p>
+  <button id="startTogether" class="primary" data-t="start" hidden></button>
+  <button id="closeTogether" data-t="close"></button>
+</div></dialog>
+<dialog id="help"><div class="dialogContent">
+  <h2 data-t="help"></h2>
+  <div><strong data-t="keyboard"></strong><p data-t="keys"></p></div>
+  <div><strong data-t="gamepad"></strong><p data-t="pad"></p></div>
+  <div><strong data-t="touch"></strong><p data-t="touchHelp"></p></div>
+  <p data-t="protect"></p>
+  <p data-t="paceTip"></p>
+  <div><strong data-t="coOp"></strong><p data-t="coOpHelp"></p></div>
+  <details class="playtestSettings">
+    <summary data-t="playtestSettings"></summary>
+    <label><input type="checkbox" id="consent"> <span data-t="consent"></span></label>
+    <p data-t="consentDetail"></p>
+    <button id="playtestExport" data-t="exportLog" hidden></button>
+  </details>
+  <form method="dialog"><button data-t="close"></button></form>
+</div></dialog>
+<dialog id="ranking"><div class="dialogContent">
+  <h2 data-t="ranking"></h2><strong data-t="all"></strong><p data-t="rankNote"></p>
+  <p id="rankStatus" role="status"></p><ol id="rankList"></ol>
+  <form method="dialog"><button data-t="close"></button></form>
+</div></dialog>
+<dialog id="paused"><div class="dialogContent">
+  <h2 data-t="pause"></h2><p data-t="pauseNote"></p>
+  <div class="buttonrow"><button id="resume" data-t="resume" class="primary"></button><button id="quitRun" data-t="quitRun"></button></div>
+</div></dialog>
+<dialog id="results"><div class="dialogContent">
+  <h2 id="resultTitle"></h2><p id="resultLine"></p><span data-t="score"></span><strong id="resultScore"></strong>
+  <p id="teamResult"></p>
+  <p id="resultNotice" class="notice" role="status"></p><button id="retryScore" data-t="retry" hidden></button>
+  <div class="buttonrow"><button id="replay" class="primary" data-t="replay"></button><button id="resultRank" data-t="ranking"></button><button id="back" data-t="leave"></button></div>
+</div></dialog>
+<small id="gameVersion">ver 1.0.0</small>
+<div id="sceneVeil" aria-hidden="true"></div>
+<script type="module" src="./main.js?v=1.0.0"></script>
+</body>
+</html>
